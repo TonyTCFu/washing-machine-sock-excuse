@@ -12,9 +12,9 @@ if (ENTRY.length > MAX_LENGTH) {
   throw new Error(`Entry is ${ENTRY.length} characters; limit is ${MAX_LENGTH}.`);
 }
 
-const outputPath = join(dirname(fileURLToPath(import.meta.url)), "output", "entry.txt");
-mkdirSync(dirname(outputPath), { recursive: true });
-writeFileSync(outputPath, `${ENTRY}\n`, "utf8");
+const outDir = process.env.MAKEFUN_OUTPUT_DIR ?? join(dirname(fileURLToPath(import.meta.url)), "output");
+mkdirSync(outDir, { recursive: true });
+writeFileSync(join(outDir, "entry.txt"), ENTRY, "utf8");
 
 console.log(ENTRY);
 console.log(`Characters: ${ENTRY.length}/${MAX_LENGTH}`);
